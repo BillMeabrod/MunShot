@@ -61,8 +61,8 @@ namespace MunShot.Posing
                 Capsule($"eva_{side}_arm01_pitcher", $"eva_{side}_arm03_pitcher", JetpackArmRadius);
             }
             _head = Bone("head");
-            _leftEye = Bone("l_eye_offset");
-            _rightEye = Bone("r_eye_offset");
+            _leftEye = Bone(KerbalRig.LeftEyeSocket);
+            _rightEye = Bone(KerbalRig.RightEyeSocket);
         }
 
         /// <summary>Whether the shape has anything to hit (a kerbal's skeleton was found).</summary>

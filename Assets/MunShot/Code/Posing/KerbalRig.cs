@@ -18,6 +18,13 @@ namespace MunShot.Posing
 
         public const string Helmet = "helmet";
 
+        /// <summary>
+        /// The bones each eye and its lids hang from. The game sizes and places these for each kerbal's own eyes (its
+        /// eye height and symmetry); looking and blinking turn the bones under them.
+        /// </summary>
+        public const string LeftEyeSocket = "l_eye_offset";
+        public const string RightEyeSocket = "r_eye_offset";
+
         /// <summary>The suit's hardware (air hose, chest box), skinned to the spine, pelvis and neck.</summary>
         public const string HoseMesh = "mesh_spacesuit_01_hardware";
 

@@ -216,6 +216,8 @@ namespace MunShot.Posing
             var problems = new List<string>();
             SetFloatFromAttribute(EyeOffsetParameter, EyeHeightAttribute, value => Convert.ToInt32(value), problems);
             SetFloatFromAttribute(EyeSymmetryParameter, EyeSymmetryAttribute, value => Convert.ToSingle(value), problems);
+            // The game may be paused, when the Animator wouldn't get to the eyes by itself
+            if (Animator != null) PosePlayer.ApplyGameAnimation(Animator);
             if (problems.Count > 0) FaceWarning = $"Photo double of {Source.Name}: face not fully set up ({string.Join("; ", problems)}).";
         }
 

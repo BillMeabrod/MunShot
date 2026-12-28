@@ -8,7 +8,8 @@ namespace MunShot.Posing
     /// after its animation, so they show over the game's animation and over a held clip: set bones are set (and
     /// placed), turned and moved bones are turned or slid from where the animation put them this frame, and edited
     /// bones are turned on top of all that. With edits, a bone can also follow another it doesn't hang from (the
-    /// helmet with the head), and a mesh can be kept as the pose has it (the air hose, on the neck). On the Animator's
+    /// helmet with the head), and a mesh can be kept as the pose has it (the air hose, on the neck). The kerbal's own
+    /// eye sockets are put back over a held clip, which has everyone's eyes alike. On the Animator's
     /// GameObject; added and removed by
     /// <see cref="PosePlayer"/>. Runs late in LateUpdate (which still runs while the game is paused) so other scripts
     /// moving bones come first.
@@ -17,6 +18,7 @@ namespace MunShot.Posing
     internal sealed class BonePoseDriver : MonoBehaviour
     {
         private readonly List<(Transform bone, Vector3 position)> _placed = new List<(Transform, Vector3)>();
+        private readonly List<(Transform bone, Vector3 position, Vector3 scale)> _sockets = new List<(Transform, Vector3, Vector3)>();
 
         // The pose's and the edits' slides, kept apart like the rotations
         private readonly List<(Transform bone, Vector3 offset)> _moves = new List<(Transform, Vector3)>();
@@ -98,6 +100,13 @@ namespace MunShot.Posing
             _moves.Clear();
             _moves.AddRange(moved);
             Combine();
+        }
+
+        /// <summary>The kerbal's own eye sockets, kept where and as big as given; empty to leave them to the animation.</summary>
+        public void SetSockets(IEnumerable<(Transform bone, Vector3 position, Vector3 scale)> sockets)
+        {
+            _sockets.Clear();
+            _sockets.AddRange(sockets);
         }
 
         /// <summary>
@@ -277,6 +286,13 @@ namespace MunShot.Posing
             foreach ((Transform bone, Vector3 position) in _placed)
                 if (bone != null)
                     bone.localPosition = position;
+
+            foreach ((Transform bone, Vector3 position, Vector3 scale) in _sockets)
+            {
+                if (bone == null) continue;
+                bone.localPosition = position;
+                bone.localScale = scale;
+            }
 
             foreach (Rotated r in _rotated.Values)
             {
